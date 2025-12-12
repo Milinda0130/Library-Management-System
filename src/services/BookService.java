@@ -1,0 +1,34 @@
+package services;
+
+import models.Book;
+import java.util.ArrayList;
+import java.util.List;
+
+public class BookService {
+    private List<Book> books;
+
+    public BookService() {
+        this.books = new ArrayList<>();
+    }
+
+    public void addBook(Book book) {
+        books.add(book);
+    }
+
+    public void removeBook(Book book) {
+        books.remove(book);
+    }
+
+    public Book findBook(String id) {
+        for (Book book : books) {
+            if (book.getId().equals(id)) {
+                return book;
+            }
+        }
+        return null; 
+    }
+
+    public List<Book> getAllBooks() {
+        return books;
+    }
+}
